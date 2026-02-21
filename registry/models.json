@@ -1,0 +1,145 @@
+{
+    "heavy_reasoning": {
+        "agents": [
+            "architect",
+            "research",
+            "optimizer",
+            "debug",
+            "reviewer",
+            "compliance",
+            "risk"
+        ],
+        "tier1_primary": {
+            "provider": "openrouter",
+            "model": "tngtech/deepseek-r1t2-chimera:free"
+        },
+        "tier2_fallback": {
+            "provider": "openrouter",
+            "model": "deepseek/deepseek-r1-0528:free"
+        },
+        "tier3_safety": {
+            "provider": "native",
+            "model": "native_ide_llm"
+        }
+    },
+    "hard_coding": {
+        "agents": [
+            "coder",
+            "fixer",
+            "remediator",
+            "integration",
+            "formatchecker"
+        ],
+        "tier1_primary": {
+            "provider": "openrouter",
+            "model": "arcee-ai/trinity-large-preview:free"
+        },
+        "tier2_fallback": {
+            "provider": "openrouter",
+            "model": "google/gemma-2-9b-it:free"
+        },
+        "tier3_safety": {
+            "provider": "native",
+            "model": "native_ide_llm"
+        }
+    },
+    "security_audit": {
+        "agents": [
+            "security",
+            "securitybasic",
+            "dependencyguard",
+            "integritychecker"
+        ],
+        "tier1_primary": {
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-3-nano-30b-a3b:free"
+        },
+        "tier2_fallback": {
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-nano-9b-v2:free"
+        },
+        "tier3_safety": {
+            "provider": "native",
+            "model": "native_ide_llm"
+        }
+    },
+    "qa_testing": {
+        "agents": [
+            "qa",
+            "testvalidator",
+            "validator",
+            "performance"
+        ],
+        "tier1_primary": {
+            "provider": "openrouter",
+            "model": "tngtech/deepseek-r1t-chimera:free"
+        },
+        "tier2_fallback": {
+            "provider": "openrouter",
+            "model": "google/gemma-3-27b-it:free"
+        },
+        "tier3_safety": {
+            "provider": "native",
+            "model": "native_ide_llm"
+        }
+    },
+    "ops_analytics": {
+        "agents": [
+            "devops",
+            "release",
+            "operations",
+            "analytics",
+            "data",
+            "support",
+            "ux",
+            "documentation"
+        ],
+        "tier1_primary": {
+            "provider": "openrouter",
+            "model": "arcee-ai/trinity-large-preview:free"
+        },
+        "tier2_fallback": {
+            "provider": "openrouter",
+            "model": "arcee-ai/trinity-mini:free"
+        },
+        "tier3_safety": {
+            "provider": "native",
+            "model": "native_ide_llm"
+        }
+    },
+    "default": {
+        "agents": [
+            "base_agent",
+            "__init__"
+        ],
+        "tier1_primary": {
+            "provider": "openrouter",
+            "model": "tngtech/deepseek-r1t2-chimera:free"
+        },
+        "tier2_fallback": {
+            "provider": "openrouter",
+            "model": "deepseek/deepseek-r1-0528:free"
+        },
+        "tier3_safety": {
+            "provider": "native",
+            "model": "native_ide_llm"
+        }
+    },
+    "visual_sentinel": {
+        "agents": [
+            "sentinel-v"
+        ],
+        "tier1_primary": {
+            "provider": "openrouter",
+            "model": "google/gemma-3-27b-it:free"
+        },
+        "tier2_fallback": {
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-nano-9b-v2:free"
+        },
+        "tier3_safety": {
+            "provider": "native",
+            "model": "native_ide_llm"
+        }
+    }
+}

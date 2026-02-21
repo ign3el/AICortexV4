@@ -1,0 +1,32 @@
+{
+    "description": "V4.0 Heal Loop: Debug → Remediator → Coder → QA (Only Coder writes code)",
+    "steps": [
+        {
+            "id": "1_debug_analysis",
+            "agent": "Debug",
+            "next": "2_remediator_analysis"
+        },
+        {
+            "id": "2_remediator_analysis",
+            "agent": "Remediator",
+            "inputs": {
+                "code_content": "1_debug_analysis.code",
+                "review_findings": "1_debug_analysis.findings"
+            },
+            "next": "3_coder_implementation"
+        },
+        {
+            "id": "3_coder_implementation",
+            "agent": "Coder",
+            "inputs": {
+                "remediation_instructions": "2_remediator_analysis.remediation_instructions"
+            },
+            "next": "4_qa_validation"
+        },
+        {
+            "id": "4_qa_validation",
+            "agent": "QA",
+            "next": "END"
+        }
+    ]
+}

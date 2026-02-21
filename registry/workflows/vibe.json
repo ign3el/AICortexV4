@@ -1,0 +1,21 @@
+{
+    "description": "V3.0 Style Loop: Premium aesthetics and UX-Pro-Max injection",
+    "steps": [
+        {
+            "id": "1_ux_design",
+            "agent": "UX",
+            "next": "2_coder_styling"
+        },
+        {
+            "id": "2_coder_styling",
+            "agent": "Coder",
+            "mode_preference": "vibe_mode",
+            "next": "3_format_check"
+        },
+        {
+            "id": "3_format_check",
+            "agent": "FormatChecker",
+            "next": "END"
+        }
+    ]
+}

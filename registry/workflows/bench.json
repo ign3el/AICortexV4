@@ -1,0 +1,21 @@
+{
+    "verb": "bench",
+    "description": "Sovereign Performance Bottleneck and Efficiency Analysis Loop.",
+    "steps": [
+        {
+            "id": "1_performance_audit",
+            "agent": "Performance",
+            "role": "OPTIMIZER",
+            "task": "Identify performance bottlenecks in the current codebase. Analyze time complexity and suggest optimization targets.",
+            "tools": [
+                "read_file",
+                "profile_code"
+            ],
+            "skills": [
+                "performance-heavy",
+                "clean-code"
+            ],
+            "next": "END"
+        }
+    ]
+}

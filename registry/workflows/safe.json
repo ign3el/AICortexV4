@@ -1,0 +1,31 @@
+{
+    "verb": "safe",
+    "description": "Sovereign Security Audit and Risk Assessment Loop.",
+    "steps": [
+        {
+            "id": "1_security_scan",
+            "agent": "Security",
+            "role": "AUDITOR",
+            "task": "Perform a non-destructive security scan of the current directory. Identify exposed secrets, unsafe dependencies, and OWASP violations.",
+            "tools": [
+                "read_file",
+                "scan_vulnerabilities"
+            ],
+            "skills": [
+                "security-secrets-guard",
+                "clean-code"
+            ],
+            "next": "2_risk_analysis"
+        },
+        {
+            "id": "2_risk_analysis",
+            "agent": "Risk",
+            "role": "ANALYST",
+            "task": "Analyze the findings from the Security report. Categorize risks by severity and suggest remediation priority.",
+            "inputs": {
+                "security_findings": "1_security_scan.output"
+            },
+            "next": "END"
+        }
+    ]
+}

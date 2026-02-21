@@ -1,0 +1,63 @@
+{
+    "description": "V4.0 Secure Loop: 6-Agent SME Coalition with Remediator for high-trust code modification",
+    "steps": [
+        {
+            "id": "1_architect_design",
+            "agent": "Architect",
+            "retry_limit": 3,
+            "next": "2_coder_execution"
+        },
+        {
+            "id": "2_coder_execution",
+            "agent": "Coder",
+            "inputs": {
+                "design_spec": "1_architect_design.output"
+            },
+            "retry_limit": 5,
+            "fallback_agent": "Architect",
+            "next": "3_analysis_parallel"
+        },
+        {
+            "id": "3_analysis_parallel",
+            "type": "parallel",
+            "agents": [
+                "QA",
+                "Security",
+                "Debug"
+            ],
+            "inputs": {
+                "code_content": "2_coder_execution.generated_code"
+            },
+            "next": "4_reviewer_gate"
+        },
+        {
+            "id": "4_reviewer_gate",
+            "agent": "Reviewer",
+            "branch_on": {
+                "key": "verdict",
+                "cases": {
+                    "APPROVE": "5_validator_final",
+                    "NEEDS_REMEDIATION": "4a_remediator",
+                    "RETRY_CODER": "2_coder_execution",
+                    "RETRY_ARCHITECT": "1_architect_design"
+                },
+                "default": "1_architect_design"
+            },
+            "next": "5_validator_final"
+        },
+        {
+            "id": "4a_remediator",
+            "agent": "Remediator",
+            "inputs": {
+                "code_content": "2_coder_execution.generated_code",
+                "review_findings": "3_analysis_parallel"
+            },
+            "next": "2_coder_execution"
+        },
+        {
+            "id": "5_validator_final",
+            "agent": "Validator",
+            "next": "END"
+        }
+    ]
+}

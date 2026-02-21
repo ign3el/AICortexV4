@@ -1,0 +1,20 @@
+{
+    "description": "V3.0 Blueprint Loop: Design and Research Loop (No Code Changes)",
+    "steps": [
+        {
+            "id": "1_architect_research",
+            "agent": "Architect",
+            "next": "2_research_deep_dive"
+        },
+        {
+            "id": "2_research_deep_dive",
+            "agent": "Research",
+            "next": "3_docs_output"
+        },
+        {
+            "id": "3_docs_output",
+            "agent": "Documentation",
+            "next": "END"
+        }
+    ]
+}

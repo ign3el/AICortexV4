@@ -1,0 +1,16 @@
+{
+    "description": "V3.0 Agile Loop: Scout Loop for UI, CSS, and Documentation - fast fixes without full code review",
+    "steps": [
+        {
+            "id": "1_coder_draft",
+            "agent": "Coder",
+            "role_temp": 0.2,
+            "next": "2_validator_enforcement"
+        },
+        {
+            "id": "2_validator_enforcement",
+            "agent": "Validator",
+            "next": "END"
+        }
+    ]
+}

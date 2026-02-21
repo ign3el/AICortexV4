@@ -1,0 +1,30 @@
+{
+  "finished_pipelines": [
+    {
+      "id": "exec_20caf1424293",
+      "agent": "coder",
+      "status": "failure",
+      "task": "Fix the 'Analyze Fragments' button in `templates/index.html` by replacing fragile inline JS with safe lookups.\n\nFile: `c:\\Users\\sahte\\Desktop\\CCAD Dashboard\\CCAD Online Dashboard\\templates\\index.html`\n\nInstructions:\n1. In `renderWikiResults(results)`, assign `results` to `window.LAST_WIKI_RESULTS` to store them globally.\n2. In the `results.map` loop, update the `onclick` handler of the \"Analyze Fragments\" button to pass ONLY the `kb_id` as a string: `onclick=\"analyzeWikiEntry('${r.kb_id}')\"`.\n3. Update the `analyzeWikiEntry` function definition to accept only `(id)`. inside it, find the matching result from `window.LAST_WIKI_RESULTS` using `p.kb_id === id`. If found, extract `title` and `content` and call `analyzeLog(id, description)`.\n4. Ensure no other functionality is broken. Keep Groq backend integration intact.",
+      "timestamp": 260137.3863338,
+      "data": {
+        "status": "failure",
+        "message": "Execution error: No module named 'agents'"
+      }
+    },
+    {
+      "id": "exec_5928c49ac142",
+      "agent": "brain",
+      "status": "failure",
+      "task": "The user said 'hi'. Perform initial intent triage and project stack detection for the CCAD Online Dashboard project. Check if there are any urgent tasks or if this is a general greeting. Provide a summary of the project state if possible.",
+      "timestamp": 186261.7502677,
+      "data": {
+        "status": "failure",
+        "message": "Execution error: No module named 'agents'"
+      }
+    }
+  ],
+  "api_log": [],
+  "agent_model_stats": {},
+  "saved_at": "2026-02-22T03:27:25.227281",
+  "version": "4.3.1"
+}

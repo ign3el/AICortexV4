@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+aiohttp
+python-dotenv
+openai
+pydantic
+sse-starlette
+requests
+httpx
+mcp
+psutil

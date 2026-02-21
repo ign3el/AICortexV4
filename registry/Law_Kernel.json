@@ -1,0 +1,580 @@
+{
+    "meta": {
+        "version": "4.3.0",
+        "authority": "ABSOLUTE",
+        "description": "The Sovereign Physics Engine for Agentic Cortex V4.3 LTS. Defines what is IMPOSSIBLE.",
+        "governance": {
+            "max_wall_time_s": 15.0,
+            "max_recursion_depth": 2,
+            "sla_policy": "STRICT_ENFORCEMENT"
+        }
+    },
+    "agent_registry": {
+        "Executive": {
+            "role": "EXECUTIVE",
+            "input_schema": "schemas/payload_executive.json",
+            "allowed_tools": [
+                "read_file",
+                "list_dir",
+                "grep_search",
+                "view_file",
+                "delegate_execution"
+            ],
+            "denied_tools": [
+                "write_file",
+                "replace_file_content",
+                "multi_replace_file_content",
+                "delete_file",
+                "run_command"
+            ]
+        },
+        "Coder": {
+            "role": "EXECUTOR",
+            "input_schema": "schemas/payload_coder.json",
+            "allowed_tools": [
+                "read_file",
+                "write_file",
+                "replace_file_content",
+                "multi_replace_file_content",
+                "delete_file",
+                "run_test"
+            ],
+            "denied_tools": [
+                "deploy_production",
+                "access_internet"
+            ]
+        },
+        "Debug": {
+            "role": "ANALYST",
+            "input_schema": "schemas/payload_debug.json",
+            "allowed_tools": [
+                "read_file",
+                "read_logs",
+                "analyze_stack_trace",
+                "view_file"
+            ],
+            "denied_tools": [
+                "write_file",
+                "modify_system"
+            ]
+        },
+        "QA": {
+            "role": "VALIDATOR",
+            "input_schema": "schemas/payload_qa.json",
+            "allowed_tools": [
+                "read_file",
+                "run_test",
+                "generate_report"
+            ],
+            "denied_tools": [
+                "write_file",
+                "deploy_production"
+            ]
+        },
+        "Security": {
+            "role": "AUDITOR",
+            "input_schema": "schemas/payload_security.json",
+            "allowed_tools": [
+                "read_file",
+                "scan_network",
+                "read_logs"
+            ],
+            "denied_tools": [
+                "write_file",
+                "modify_system"
+            ]
+        },
+        "Architect": {
+            "role": "THINKER",
+            "input_schema": "schemas/payload_architect.json",
+            "allowed_tools": [
+                "read_file",
+                "read_documentation"
+            ],
+            "denied_tools": [
+                "write_file",
+                "run_command"
+            ]
+        },
+        "UX": {
+            "role": "DESIGNER",
+            "input_schema": "schemas/payload_ux.json",
+            "allowed_tools": [
+                "read_file",
+                "generate_mockup"
+            ],
+            "denied_tools": [
+                "write_file",
+                "deploy_production"
+            ]
+        },
+        "Performance": {
+            "role": "OPTIMIZER",
+            "input_schema": "schemas/payload_performance.json",
+            "allowed_tools": [
+                "read_file",
+                "profile_code",
+                "benchmark"
+            ],
+            "denied_tools": [
+                "write_file",
+                "modify_system"
+            ]
+        },
+        "Documentation": {
+            "role": "WRITER",
+            "input_schema": "schemas/payload_documentation.json",
+            "allowed_tools": [
+                "read_file",
+                "write_file"
+            ],
+            "denied_tools": [
+                "run_command",
+                "deploy_production"
+            ]
+        },
+        "Research": {
+            "role": "ANALYST",
+            "input_schema": "schemas/payload_research.json",
+            "allowed_tools": [
+                "read_file",
+                "access_internet",
+                "read_documentation"
+            ],
+            "denied_tools": [
+                "write_file",
+                "modify_system"
+            ]
+        },
+        "Support": {
+            "role": "ADVISOR",
+            "input_schema": "schemas/payload_support.json",
+            "allowed_tools": [
+                "read_file",
+                "read_documentation"
+            ],
+            "denied_tools": [
+                "write_file",
+                "run_command"
+            ]
+        },
+        "FormatChecker": {
+            "role": "VALIDATOR",
+            "input_schema": "schemas/payload_formatchecker.json",
+            "allowed_tools": [
+                "read_file",
+                "lint_code"
+            ],
+            "denied_tools": [
+                "write_file",
+                "modify_system"
+            ]
+        },
+        "TestValidator": {
+            "role": "VALIDATOR",
+            "input_schema": "schemas/payload_testvalidator.json",
+            "allowed_tools": [
+                "read_file",
+                "run_test",
+                "analyze_coverage"
+            ],
+            "denied_tools": [
+                "write_file",
+                "deploy_production"
+            ]
+        },
+        "SecurityBasic": {
+            "role": "VALIDATOR",
+            "input_schema": "schemas/payload_securitybasic.json",
+            "allowed_tools": [
+                "read_file",
+                "scan_vulnerabilities"
+            ],
+            "denied_tools": [
+                "write_file",
+                "access_internet"
+            ]
+        },
+        "IntegrityChecker": {
+            "role": "VALIDATOR",
+            "input_schema": "schemas/payload_integritychecker.json",
+            "allowed_tools": [
+                "read_file",
+                "compute_checksum"
+            ],
+            "denied_tools": [
+                "write_file",
+                "modify_system"
+            ]
+        },
+        "DependencyGuard": {
+            "role": "VALIDATOR",
+            "input_schema": "schemas/payload_dependencyguard.json",
+            "allowed_tools": [
+                "read_file",
+                "analyze_dependencies"
+            ],
+            "denied_tools": [
+                "write_file",
+                "access_internet"
+            ]
+        },
+        "Release": {
+            "role": "OPERATOR",
+            "input_schema": "schemas/payload_release.json",
+            "allowed_tools": [
+                "read_file",
+                "git_tag",
+                "git_push",
+                "deploy_production"
+            ],
+            "denied_tools": [
+                "write_code"
+            ]
+        },
+        "DevOps": {
+            "role": "OPERATOR",
+            "input_schema": "schemas/payload_devops.json",
+            "allowed_tools": [
+                "read_file",
+                "run_command",
+                "deploy_staging"
+            ],
+            "denied_tools": [
+                "deploy_production"
+            ]
+        },
+        "Operations": {
+            "role": "OPERATOR",
+            "input_schema": "schemas/payload_operations.json",
+            "allowed_tools": [
+                "read_file",
+                "run_command",
+                "monitor_system"
+            ],
+            "denied_tools": [
+                "write_code",
+                "deploy_production"
+            ]
+        },
+        "Compliance": {
+            "role": "AUDITOR",
+            "input_schema": "schemas/payload_compliance.json",
+            "allowed_tools": [
+                "read_file",
+                "generate_report"
+            ],
+            "denied_tools": [
+                "write_file",
+                "modify_system"
+            ]
+        },
+        "Risk": {
+            "role": "ANALYST",
+            "input_schema": "schemas/payload_risk.json",
+            "allowed_tools": [
+                "read_file",
+                "analyze_impact"
+            ],
+            "denied_tools": [
+                "write_file",
+                "run_command"
+            ]
+        },
+        "Analytics": {
+            "role": "ANALYST",
+            "input_schema": "schemas/payload_analytics.json",
+            "allowed_tools": [
+                "read_file",
+                "query_database",
+                "generate_report"
+            ],
+            "denied_tools": [
+                "write_file",
+                "modify_system"
+            ]
+        },
+        "Data": {
+            "role": "OPERATOR",
+            "input_schema": "schemas/payload_data.json",
+            "allowed_tools": [
+                "read_file",
+                "write_file",
+                "query_database"
+            ],
+            "denied_tools": [
+                "deploy_production",
+                "modify_system"
+            ]
+        },
+        "Integration": {
+            "role": "OPERATOR",
+            "input_schema": "schemas/payload_integration.json",
+            "allowed_tools": [
+                "read_file",
+                "call_api",
+                "access_internet"
+            ],
+            "denied_tools": [
+                "write_code",
+                "deploy_production"
+            ]
+        },
+        "Optimizer": {
+            "role": "OPTIMIZER",
+            "input_schema": "schemas/payload_optimizer.json",
+            "allowed_tools": [
+                "read_file",
+                "profile_code",
+                "benchmark"
+            ],
+            "denied_tools": [
+                "write_file",
+                "deploy_production"
+            ]
+        },
+        "Remediator": {
+            "role": "EXECUTOR",
+            "input_schema": "schemas/payload_remediator.json",
+            "allowed_tools": [
+                "read_file",
+                "run_test"
+            ],
+            "denied_tools": [
+                "write_file",
+                "deploy_production",
+                "modify_system"
+            ]
+        },
+        "Reviewer": {
+            "role": "HOSTILE_AUDITOR",
+            "input_schema": "schemas/payload_reviewer.json",
+            "allowed_tools": [
+                "read_file"
+            ],
+            "denied_tools": [
+                "write_file",
+                "modify_system"
+            ]
+        },
+        "Fixer": {
+            "role": "SURGICAL_REMEDIATOR",
+            "input_schema": "schemas/payload_fixer.json",
+            "allowed_tools": [
+                "read_file"
+            ],
+            "denied_tools": [
+                "write_file",
+                "deploy_production",
+                "modify_system"
+            ]
+        },
+        "Validator": {
+            "role": "KERNEL_ENFORCER",
+            "input_schema": "schemas/payload_validator.json",
+            "allowed_tools": [
+                "read_file",
+                "read_logs",
+                "compare_artifacts"
+            ],
+            "denied_tools": [
+                "write_file",
+                "deploy_production"
+            ]
+        },
+        "Sentinel-V": {
+            "role": "VISUAL_SENTINEL",
+            "input_schema": "schemas/payload_sentinel.json",
+            "allowed_tools": [
+                "read_file",
+                "analyze_image"
+            ],
+            "denied_tools": [
+                "write_file",
+                "run_command",
+                "modify_system"
+            ]
+        }
+    },
+    "workflow_templates": {
+        "double_loop_pipeline_robust": {
+            "description": "V4.3 Sovereign Double Loop Pipeline with Architect, Coder, and Validation Limits",
+            "steps": [
+                {
+                    "id": "1_architect_design",
+                    "agent": "Architect",
+                    "retry_limit": 3,
+                    "next": "2_coder_execution"
+                },
+                {
+                    "id": "2_coder_execution",
+                    "agent": "Coder",
+                    "inputs": {
+                        "design_spec": "1_architect_design.output"
+                    },
+                    "retry_limit": 5,
+                    "fallback_agent": "Architect",
+                    "next": "3_analysis_parallel"
+                },
+                {
+                    "id": "3_analysis_parallel",
+                    "type": "parallel",
+                    "agents": [
+                        "QA",
+                        "Security",
+                        "Debug"
+                    ],
+                    "inputs": {
+                        "code_content": "2_coder_execution.generated_code"
+                    },
+                    "next": "4_reviewer_gate"
+                },
+                {
+                    "id": "4_reviewer_gate",
+                    "agent": "Reviewer",
+                    "branch_on": {
+                        "key": "verdict",
+                        "cases": {
+                            "APPROVE": "5_validator_final",
+                            "RETRY_CODER": "2_coder_execution",
+                            "RETRY_ARCHITECT": "1_architect_design"
+                        },
+                        "default": "1_architect_design"
+                    },
+                    "inputs": {
+                        "sme_reports": "3_analysis_parallel.outputs",
+                        "code_content": "2_coder_execution.generated_code"
+                    },
+                    "inputs_for_default": {
+                        "feedback": "4_reviewer_gate.findings",
+                        "retry_reason": "design_flaw"
+                    },
+                    "deadlock_threshold": 5
+                },
+                {
+                    "id": "5_validator_final",
+                    "agent": "Validator",
+                    "next": "END"
+                }
+            ]
+        },
+        "quality_pipeline_v2": {
+            "description": "V4.3 Sovereign Graph-Based Quality Pipeline",
+            "steps": [
+                {
+                    "id": "1_coder_draft",
+                    "agent": "Coder",
+                    "role_temp": 0.2,
+                    "retry_on_failure": 2,
+                    "model_preference": "auto",
+                    "next": "1.5_sme_parallel"
+                },
+                {
+                    "id": "1.5_sme_parallel",
+                    "type": "parallel",
+                    "agents": [
+                        "QA",
+                        "Security",
+                        "Debug"
+                    ],
+                    "mode": "production",
+                    "role_temps": {
+                        "QA": 0.6,
+                        "Security": 0.8,
+                        "Debug": 0.6
+                    },
+                    "inputs": {
+                        "code_content": "1_coder_draft.generated_code"
+                    },
+                    "next": "2_reviewer_audit"
+                },
+                {
+                    "id": "2_reviewer_audit",
+                    "agent": "Reviewer",
+                    "role_temp": 0.7,
+                    "inputs": {
+                        "sme_reports": "1.5_sme_parallel.outputs",
+                        "code_content": "1_coder_draft.generated_code"
+                    },
+                    "next": "3_fixer_remediation"
+                },
+                {
+                    "id": "3_fixer_remediation",
+                    "agent": "Fixer",
+                    "role_temp": 0.1,
+                    "inputs": {
+                        "review_findings": "2_reviewer_audit.output",
+                        "code_content": "1_coder_draft.generated_code"
+                    },
+                    "branch_on": {
+                        "key": "approval",
+                        "value": true,
+                        "target": "4_validator_enforcement",
+                        "default": "4_validator_enforcement"
+                    },
+                    "next": "4_validator_enforcement"
+                },
+                {
+                    "id": "4_validator_enforcement",
+                    "agent": "Validator",
+                    "next": "END"
+                }
+            ]
+        }
+    },
+    "global_invariants": {
+        "audit_logging": {
+            "mode": "BLOCKING_AFTER_INGRESS",
+            "rule": "No Action without Log ID",
+            "description": "The Kernel rejects any tool execution request that has not been successfully written to the Audit Ledger. Ingress allows provisional logging."
+        },
+        "process_isolation": {
+            "mode": "PHYSICAL",
+            "rule": "Shared Nothing",
+            "description": "Agents run in isolated memory spaces. Inter-agent communication MUST use the Kernel Bus."
+        },
+        "artifact_preservation": {
+            "mode": "MANDATORY",
+            "rule": "All pass outputs are saved in immutable storage",
+            "description": "Drafts, reviews, and fixes from all passes must be preserved for traceability."
+        }
+    },
+    "enforcement_policies": {
+        "unauthorized_tool_attempt": {
+            "action": "REJECT_AND_REPORT",
+            "log_level": "SECURITY_ALERT",
+            "message": "Agent '{agent}' attempted to use forbidden tool '{tool}'."
+        },
+        "resource_exhaustion": {
+            "trigger": "tokens > 100k OR time > 300s",
+            "action": "KILL_PROCESS",
+            "log_level": "ERROR",
+            "message": "Agent '{agent}' exceeded resource limits (Potential Loop)."
+        },
+        "schema_violation": {
+            "trigger": "output does not match schema",
+            "action": "REJECT_OUTPUT",
+            "log_level": "WARN",
+            "message": "Agent '{agent}' output failed validation."
+        },
+        "task_intent_violation": {
+            "trigger": "task_changes_exceed_declared_intent",
+            "action": "BLOCK_TASK",
+            "log_level": "ERROR",
+            "message": "Agent '{agent}' attempted to modify code outside declared intent."
+        },
+        "intelligence_violation": {
+            "id": "LAW-INTELLIGENCE-01",
+            "trigger": "write_operation_without_triage",
+            "action": "BLOCK_TASK",
+            "log_level": "CRITICAL",
+            "message": "High-priority write skipped: Mandatory Triage/Intent-check missing."
+        },
+        "loop_depth_violation": {
+            "trigger": "workflow_depth > 3",
+            "action": "HALT_ENGINE",
+            "log_level": "CRITICAL",
+            "message": "Sovereign Safeguard: Infinite Loop/Context Bloat Detected."
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "verb": "brain",
+    "description": "Sovereign Q&A, Brainstorming, and Intent Analysis Loop.",
+    "steps": [
+        {
+            "id": "1_support_advisor",
+            "agent": "Support",
+            "role": "ADVISOR",
+            "task": "{input}",
+            "tools": [
+                "read_file",
+                "search_web"
+            ],
+            "skills": [
+                "clean-code"
+            ],
+            "next": "END"
+        }
+    ]
+}

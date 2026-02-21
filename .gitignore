@@ -1,0 +1,41 @@
+# Windows reserved device files
+nul
+nul*
+
+# Environment & secrets
+.env
+*.env
+
+# Logs
+logs/
+*.log
+debug.log
+
+# Temp / upload files
+.tmp.driveupload/
+*.tmp
+
+# Node modules (inside extensions/dashboard etc.)
+node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Brain / session data (large, ephemeral)
+brain/
+session-*.md
+
+# VS Code settings (optional - remove if you want to track)
+# .vscode/
+
+# Test artifacts
+state_dump.txt
+model_test_results.json
+pdf_content*.txt
+
+# Nested git repos (treated as submodules by git, skip contents)
+extensions/sovereign-chat/

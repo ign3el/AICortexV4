@@ -1,0 +1,108 @@
+{
+  "modes": {
+    "PLAN": {
+      "description": "Read-only mode for planning and analysis",
+      "allowed_tools": [
+        "read",
+        "search",
+        "web",
+        "todo",
+        "vscode_read"
+      ]
+    },
+    "BUILD": {
+      "description": "Full access mode for development",
+      "allowed_tools": [
+        "agent",
+        "edit",
+        "execute",
+        "read",
+        "search",
+        "todo",
+        "vscode",
+        "web",
+        "pylance_mcp",
+        "python",
+        "jupyter"
+      ]
+    },
+    "REVIEW": {
+      "description": "Read-only mode for code review",
+      "allowed_tools": [
+        "read",
+        "search",
+        "web",
+        "todo",
+        "vscode_read",
+        "pylance_mcp"
+      ]
+    }
+  },
+  "tools": {
+    "agent": {
+      "name": "Delegate to Agent",
+      "description": "Delegate tasks to specialized agents",
+      "category": "orchestration"
+    },
+    "edit": {
+      "name": "Edit Files",
+      "description": "Create, modify, and delete files in workspace",
+      "category": "file_operations"
+    },
+    "execute": {
+      "name": "Execute Code",
+      "description": "Run code and shell commands",
+      "category": "execution"
+    },
+    "read": {
+      "name": "Read Files",
+      "description": "Read file contents from workspace",
+      "category": "file_operations"
+    },
+    "search": {
+      "name": "Search Workspace",
+      "description": "Search files and code in workspace",
+      "category": "file_operations"
+    },
+    "todo": {
+      "name": "Todo Management",
+      "description": "Create and track todo items",
+      "category": "planning"
+    },
+    "vscode": {
+      "name": "VS Code Full",
+      "description": "Full VS Code API access",
+      "category": "ide"
+    },
+    "vscode_read": {
+      "name": "VS Code Read-Only",
+      "description": "Read-only VS Code features",
+      "category": "ide"
+    },
+    "web": {
+      "name": "Web Fetch",
+      "description": "Fetch information from the web",
+      "category": "external"
+    },
+    "pylance_mcp": {
+      "name": "Pylance MCP",
+      "description": "Python language server tools",
+      "category": "language_server"
+    },
+    "container": {
+      "name": "Container Tools",
+      "description": "Docker and container operations",
+      "category": "devops"
+    },
+    "jupyter": {
+      "name": "Jupyter",
+      "description": "Jupyter notebook operations",
+      "category": "execution"
+    },
+    "python": {
+      "name": "Python",
+      "description": "Python-specific tools",
+      "category": "language"
+    }
+  }
+}

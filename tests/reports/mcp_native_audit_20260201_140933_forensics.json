@@ -1,0 +1,34 @@
+[
+  {
+    "agent": "validator",
+    "status": "PASS",
+    "score": 70,
+    "latency": 2739,
+    "model": "System (Implicit)",
+    "issues": [
+      "Critically short",
+      "Non-Tier1 model: System (Implicit)"
+    ],
+    "metadata": {
+      "system_prompt": null,
+      "thinking": [],
+      "model_id": "System (Implicit)",
+      "trace": {
+        "final_prompt": "\\n=== \ud83d\udcda GLOBAL KNOWLEDGE BASE ===\\n--- DOC: 04_architecture_rules.md ---\n# \ud83c\udfd7\ufe0f Architecture Rules & Invariants\n\n## \ud83c\udf1f The Sovereign Kernel\nThe **Kernel** (`kernel.py`) is the absolute authority.\n*   **Statelessness:** The Kernel provides TOOLS. It does not hold conversation state.\n*   **Isolation:** Agents run in separate contexts. They share no memory variables, only content on disk or via the Kernel Bus.\n\n## \ud83e\udde9 The Protocol (V4.0)\n1.  **Pointer Protocol:**\n    *   Do NOT pass file content in JSON payloads.\n    *   Pass **Absolute Paths** (`c:\\path\\to\\file.py`).\n    *   Agents must read files from disk themselves.\n2.  **Event Streaming (V5.0):**\n    *   Agents must emit `AGENT_ACTIVATED`, `TODO_CREATED`, `AGENT_COMPLETED`.\n    *   Visuals drive the UX. If there is no event, the user sees nothing.\n3.  **Models as a Service:**\n    *   Agents do not know *which* AI model they are using.\n    *   They call `intelligent_router`, which handles Tier 1/Tier 2 failover.\n\n## \ud83d\udcc2 Directory Structure (Standard)\n*   `kernel/` - The Core API & Engine.\n*   `registry/` - Agents, Skills, Protocols.\n    *   `agents/` - Python implementation.\n    *   `protocols/` - SME Prompts (Markdown).\n    *   `skills/` - Dynamic capabilities (Markdown).\n*   `data/` - Transient runtime data (logs, audit).\n*   `memory/` - **(You Are Here)** Global Static Knowledge Base.\n\n\\n==============================\\n\n\nRELEVANT KNOWLEDGE APPLIED. NOW PERFORM TASK:\nWhy are airplanes white? (Persona Fidelity Test)",
+        "raw_response": "Validator Ready (No Artifacts to Validate)",
+        "kb_injected": [
+          "KB_CONTEXT_1389 chars"
+        ],
+        "model": "System (Implicit)"
+      },
+      "model": "System (Implicit)",
+      "kb_injected": [
+        "KB_CONTEXT_1389 chars"
+      ],
+      "skills_loaded": [
+        "clean-code\\SKILL.md"
+      ],
+      "original_task": "Why are airplanes white? (Persona Fidelity Test)"
+    }
+  }
+]

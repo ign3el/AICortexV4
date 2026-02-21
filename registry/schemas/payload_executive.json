@@ -1,0 +1,26 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "task": {
+            "type": "string",
+            "description": "The high-level orchestration task"
+        },
+        "context": {
+            "type": "object",
+            "description": "Optional project context and metadata"
+        },
+        "delegation_priority": {
+            "type": "string",
+            "enum": [
+                "speed",
+                "quality",
+                "security"
+            ],
+            "default": "quality"
+        }
+    },
+    "required": [
+        "task"
+    ]
+}
